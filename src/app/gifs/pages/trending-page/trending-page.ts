@@ -1,5 +1,6 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { GifsList } from "../../components/gifs-list/gifs-list";
+import { GifService } from '../../services/gifs.service';
 
 const imageUrls: string[] = [
     "https://flowbite.s3.amazonaws.com/docs/gallery/square/image.jpg",
@@ -22,6 +23,8 @@ const imageUrls: string[] = [
   templateUrl: './trending-page.html',
 })
 export default class TrendingPage {
+  
+  gifs = imageUrls;
 
-gifs = imageUrls;
+  gifService = inject(GifService);
 }
